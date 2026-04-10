@@ -89,6 +89,23 @@ def create_plane_asset(folder_path="/Game/", asset_name="MyPlane"):
         unreal.log_error("DevToolHW1: Failed to create plane.")
 
 
+def open_wave_editor(asset_path="/Game/Wave/Wave"):
+    """
+    Finds the Wave asset and opens its special editor window.
+    """
+    # Try to load the asset from your project folders
+    wave_asset = unreal.EditorAssetLibrary.load_asset(asset_path)
+    
+    if wave_asset:
+        # Get the "Editor Subsystem" (the part of Unreal that handles windows)
+        subsystem = unreal.get_editor_subsystem(unreal.AssetEditorSubsystem)
+        
+        # Tell Unreal to open the editor for this specific asset
+        subsystem.open_editor_for_assets([wave_asset])
+        unreal.log(f"DevToolHW1: Opened Wave Editor for {asset_path}")
+    else:
+        unreal.log_error(f"DevToolHW1: Wave asset not found at {asset_path}. Check your path!")
+
 # This block allows the script to be run directly for testing purposes
 if __name__ == "__main__":
     create_cube_asset()
