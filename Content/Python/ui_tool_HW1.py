@@ -113,3 +113,4 @@ if __name__ == "__main__":
     create_cylinder_asset()
     create_cone_asset()
     create_plane_asset()
+    open_wave_editor()
