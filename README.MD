@@ -1,8 +1,6 @@
 Tools: It has buttons to create some shapes without breaking files, and open the Water Wave editor instantly.
 
-
-
-1. Requirements
+1\. Requirements
 
 
 
